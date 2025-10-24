@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uno Brew - Contact Us</title>
+
+  <!-- PyScript -->
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌿 General Styles */
+    body {
+      background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 50px;
+      scroll-behavior: smooth;
+    }
+
+    /* 🍃 Navigation Bar */
+    .navbar {
+      background: linear-gradient(to right, #43a047, #2e7d32);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      padding: 0.8rem 1rem;
+    }
+
+    .navbar-brand {
+      color: white !important;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-link {
+      color: white !important;
+      padding: 8px 15px !important;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover, .nav-link:focus {
+      color: #c8e6c9 !important;
+      transform: translateY(-2px);
+    }
+
+    .active {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    /* ☘️ Header Section */
+    .header {
+      background: linear-gradient(135deg, #66bb6a 0%, #388e3c 100%);
+      color: white;
+      padding: 35px;
+      border-radius: 15px;
+      margin: 20px 0 40px;
+      box-shadow: 0 10px 30px rgba(56, 142, 60, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+    }
+
+    .contact-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 🌱 Contact Cards */
+    .contact-card {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      border: none;
+      margin-bottom: 30px;
+      padding: 25px;
+      border-top: 5px solid #43a047;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .contact-card i {
+      font-size: 2rem;
+      color: #2e7d32;
+      margin-bottom: 15px;
+    }
+
+    .contact-card h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .contact-card p {
+      color: #6c757d;
+    }
+
+    /* 🪴 Contact Form */
+    .contact-form {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .form-control {
+      border-radius: 8px;
+      padding: 12px 15px;
+      border: 1px solid #c8e6c9;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: #388e3c;
+      box-shadow: 0 0 0 0.25rem rgba(56, 142, 60, 0.25);
+    }
+
+    .submit-btn {
+      background: linear-gradient(to right, #43a047, #2e7d32);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(67, 160, 71, 0.3);
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(56, 142, 60, 0.4);
+    }
+
+    /* 🌾 Opening Hours */
+    .opening-hours {
+      background: linear-gradient(to right, #f8f9fa, #e9f5e9);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 30px 0;
+      border-left: 5px solid #43a047;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      color: #1b5e20;
+      font-weight: 500;
+    }
+
+    /* 🌼 Responsiveness */
+    @media (max-width: 576px) {
+      .header {
+        border-radius: 10px;
+        padding: 25px 15px;
+      }
+
+      .navbar-brand {
+        font-size: 1.3rem;
+      }
+
+      .contact-card, .contact-form {
+        border-radius: 10px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🌿 Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="fas fa-leaf me-2"></i>Uno Brew</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="ordering_form.html">Order Now</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact_us.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🌱 Header -->
+  <div class="container">
+    <div class="header text-center">
+      <i class="fas fa-envelope contact-icon"></i>
+      <div class="display-4 fw-bold">Contact Us</div>
+      <div class="fs-5 mt-2">We’d love to hear from you!</div>
+    </div>
+
+    <!-- 📬 Contact Info Cards -->
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="contact-card text-center h-100">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Our Location</h3>
+          <p>123 Coffee Street<br>Brewville, GH San Juan<br>Philippines</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="contact-card text-center h-100">
+          <i class="fas fa-phone-alt"></i>
+          <h3>Phone Numbers</h3>
+          <p>Main: (123) 456-7890<br>Mobile: (0912) 345-7689</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="contact-card text-center h-100">
+          <i class="fas fa-envelope"></i>
+          <h3>Email Addresses</h3>
+          <p>info@unobrew.com<br>support@unobrew.com<br>careers@unobrew.com</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⏰ Opening Hours -->
+    <div class="opening-hours">
+      <i class="fas fa-clock me-2"></i> Open Daily: 11:00 AM - 10:00 PM
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

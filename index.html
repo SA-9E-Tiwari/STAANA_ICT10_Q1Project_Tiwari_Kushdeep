@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uno Brew ☕</title>
+
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* 🌊 General Styles */
+    body {
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      scroll-behavior: smooth;
+    }
+
+    /* 🌐 Navigation Bar */
+    .navbar {
+      background: linear-gradient(to right, #1565c0, #1e88e5, #42a5f5);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .navbar-brand {
+      color: #fff !important;
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-link {
+      color: white !important;
+      margin: 0 5px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #bbdefb !important;
+      transform: translateY(-3px);
+    }
+
+    /* ☕ Header Section */
+    .header {
+      background: linear-gradient(135deg, #1976d2, #42a5f5);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+      border-radius: 20px;
+      margin-top: 30px;
+      box-shadow: 0 10px 30px rgba(25, 118, 210, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+      animation: rotate 10s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .restaurant-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #e3f2fd;
+    }
+
+    /* 🧾 Menu Card */
+    .menu-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      margin-bottom: 30px;
+    }
+
+    .menu-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 30px rgba(25, 118, 210, 0.2);
+    }
+
+    th {
+      background: linear-gradient(to right, #1976d2, #42a5f5);
+      color: white;
+      padding: 15px;
+      font-size: 1.1rem;
+      border-bottom: 3px solid #bbdefb;
+    }
+
+    td {
+      padding: 12px;
+      font-size: 1rem;
+    }
+
+    .price {
+      color: #1976d2;
+      font-weight: 600;
+    }
+
+    /* ☕ Featured Drink Section */
+    .featured {
+      background: linear-gradient(135deg, #64b5f6, #2196f3);
+      color: white;
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      margin: 40px 0;
+      box-shadow: 0 6px 25px rgba(25, 118, 210, 0.2);
+    }
+
+    .featured h3 {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .featured img {
+      width: 150px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 🛒 Order Button */
+    .order-btn {
+      background: linear-gradient(to right, #1565c0, #1e88e5);
+      color: white;
+      padding: 12px 35px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+    }
+
+    .order-btn:hover {
+      background: #0d47a1;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(25, 118, 210, 0.4);
+    }
+
+    /* 🕓 Opening Hours */
+    .opening-hours {
+      background: #e3f2fd;
+      border-left: 5px solid #1976d2;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 30px 0;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(25, 118, 210, 0.1);
+      font-size: 1rem;
+      color: #1565c0;
+    }
+
+    /* 📱 Floating Order Button */
+    .floating-order-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+    }
+
+    .floating-order-btn .btn {
+      background: linear-gradient(to right, #1976d2, #42a5f5);
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      color: white;
+      font-size: 1.5rem;
+      box-shadow: 0 5px 15px rgba(25, 118, 210, 0.4);
+      transition: transform 0.2s ease;
+    }
+
+    .floating-order-btn .btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* 🌐 Footer */
+    footer {
+      background: linear-gradient(to right, #1565c0, #1e88e5);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    .social-icons i {
+      margin: 0 8px;
+      color: #bbdefb;
+      font-size: 1.3rem;
+      transition: color 0.3s;
+    }
+
+    .social-icons i:hover {
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔹 Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#"><i class="fas fa-mug-hot me-2"></i>Uno Brew</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="ordering_form.html">Order Now</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact_us.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ☕ Header -->
+  <div class="container">
+    <div class="header">
+      <i class="fas fa-utensils restaurant-icon"></i>
+      <h1 id="name1" class="fw-bold">W Coffee</h1>
+      <p id="owner">Owned by: <strong>Kushdeep Tiwari</strong></p>
+      <p id="since">Since 2025</p>
+    </div>
+
+    <!-- 🍰 Menu Card -->
+    <div class="menu-card mt-4">
+      <table class="table table-hover text-center align-middle">
+        <thead>
+          <tr><th colspan="2" id="heading1">☕ Menu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td class="price">₱120</td></tr>
+          <tr><td>Cookies and Cream Biscuit</td><td class="price">₱20</td></tr>
+          <tr><td>Vada Pav</td><td class="price">₱50</td></tr>
+          <tr><td>Idli Sambar</td><td class="price">₱60</td></tr>
+          <tr><td>Chai</td><td class="price">₱15</td></tr>
+          <tr><td>Iced Water</td><td class="price">₱10</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 🌟 Featured Drink -->
+    <div class="featured">
+      <img src="juice.jpg" alt="Featured Drink">
+      <h3>Featured Drink: Sugarcane Juice</h3>
+      <p>A refreshing mix of sugarcane and ice — smooth, bold, and perfect for warm days!</p>
+      <a href="ordering_form.html"><button class="order-btn"><i class="fas fa-shopping-cart me-2"></i>Order Now</button></a>
+    </div>
+
+    <!-- 🕓 Opening Hours -->
+    <div class="opening-hours">
+      <i class="fas fa-clock me-2"></i>Open Daily: <strong>7:00 AM - 9:00 PM</strong>
+    </div>
+
+    <!-- 📦 Order Type -->
+    <div class="text-center mt-3">
+      <span class="badge bg-primary fs-6 p-2">Dine-in & Takeout Available</span>
+    </div>
+  </div>
+
+  <!-- 🛒 Floating Order Button -->
+  <div class="floating-order-btn d-lg-none">
+    <a href="ordering_form.html" class="btn shadow-lg">
+      <i class="fas fa-shopping-cart"></i>
+    </a>
+  </div>
+
+  <!-- 🌐 Footer -->
+  <footer>
+    <div>Follow us on:</div>
+    <div class="social-icons mt-2">
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-twitter"></i>
+    </div>
+    <p class="mt-3 mb-0">© 2025 W Coffee. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="py" src="main.py"></script>
+</body>
+</html>
